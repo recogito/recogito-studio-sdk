@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import { isUploadedImageDocument } from '../core/utils/document';
 import { useIIIF } from './useIIIF';
 
 export interface DocumentIIIFSource {
   id: string;
   content_type?: string;
-  meta_data?: { url?: string };
+  meta_data?: { protocol?: string; url?: string };
 }
 
 export interface DocumentIIIFConfig {
@@ -39,9 +40,7 @@ export const useDocumentIIIF = (
   const [authToken, setAuthToken] = useState<string | undefined>();
 
   useEffect(() => {
-    const isUploadedFile = document.content_type?.startsWith('image/');
-
-    if (isUploadedFile) {
+    if (isUploadedImageDocument(document)) {
       // Locally uploaded image - served via the built-in IIIF server, and
       // (for private documents) behind auth, so fetch the token first
       const url = `${cantaloupePath}/${document.id}/info.json`;
