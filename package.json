@@ -35,7 +35,8 @@
     ".": "./dist/index.js",
     "./style.css": "./dist/index.css",
     "./components": "./dist/components/index.js",
-    "./iiif": "./dist/iiif/index.js"
+    "./iiif": "./dist/iiif/index.js",
+    "./css": "./dist/css/index.js"
   },
   "peerDependencies": {
     "@annotorious/react": "^3.9.4",
@@ -51,6 +52,7 @@
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
     "date-fns": "^4.1.0",
-    "fs-extra": "^11.3.4"
+    "fs-extra": "^11.3.4",
+    "postcss": "^8.5.34"
   }
 }
