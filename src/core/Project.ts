@@ -5,6 +5,8 @@ export interface Project {
 
   id: string;
 
+  custom_css?: string | null;
+
   document_view_right?: DocumentViewRight | null;
 
   is_locked?: boolean;

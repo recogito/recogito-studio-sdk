@@ -11,7 +11,8 @@ export const getProject = (
     id,
     name,
     is_locked,
-    document_view_right
+    document_view_right,
+    custom_css
   `)
   .eq('id', projectId)
   .single()
